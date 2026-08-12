@@ -1,0 +1,2 @@
+llama-cpp-python>=0.1.74
+cryptography>=41.0.0

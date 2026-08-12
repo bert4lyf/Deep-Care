@@ -1,0 +1,395 @@
+{
+  "version": "1.0.0",
+  "sources": [
+    "WHO IMCI (Integrated Management of Childhood Illness)",
+    "WHO ETAT (Emergency Triage Assessment and Treatment)",
+    "WHO Pocket Book of Hospital Care for Children",
+    "WHO Guidelines for Malaria",
+    "WHO Dengue Guidelines",
+    "WHO Integrated Guidelines for HIV, TB, and Malaria"
+  ],
+  "danger_signs": [
+    "unable to drink",
+    "unable to feed",
+    "lethargic",
+    "not responding",
+    "repeated vomiting",
+    "vomiting everything",
+    "convulsion",
+    "seizure",
+    "severe chest indrawing",
+    "stridor",
+    "central cyanosis",
+    "severe dehydration",
+    "severe bleeding",
+    "altered consciousness",
+    "neck stiffness",
+    "unable to sit or stand",
+    "stiff neck",
+    "bulging fontanelle",
+    "blood in stool",
+    "coughing blood"
+  ],
+  "conditions": [
+    {
+      "id": "pneumonia",
+      "keywords": ["cough", "fast breathing", "chest indrawing", "fever", "difficulty breathing", "wheezing"],
+      "condition": "Possible pneumonia (WHO IMCI)",
+      "description": "Fast breathing with cough and fever is a key IMCI sign of pneumonia in children. Chest indrawing or difficulty breathing indicates severe pneumonia requiring urgent referral.",
+      "care_measures": "Sit the patient upright. Give paracetamol for fever per local protocol. If trained, give first dose of appropriate antibiotic. Refer urgently if breathing is fast, chest indrawing is present, or the patient cannot drink.",
+      "urgency": "PRIORITY",
+      "source": "WHO IMCI"
+    },
+    {
+      "id": "respiratory_infection",
+      "keywords": ["cough", "chest pain", "difficulty breathing", "shortness of breath", "sore throat", "flu", "runny nose"],
+      "condition": "Possible respiratory infection",
+      "description": "Cough with sore throat, nasal symptoms, or chest discomfort suggests an upper or lower respiratory tract infection.",
+      "care_measures": "Encourage fluids and rest. Use paracetamol for fever/pain. Monitor breathing. Seek urgent care if breathing worsens, lips turn blue, or the patient becomes confused.",
+      "urgency": "PRIORITY",
+      "source": "WHO IMCI"
+    },
+    {
+      "id": "viral_respiratory",
+      "keywords": ["fever", "cough", "sore throat", "runny nose", "loss of smell", "shortness of breath", "breathlessness"],
+      "condition": "Possible viral respiratory infection (influenza, COVID-19)",
+      "description": "Viral respiratory infections commonly cause fever, cough, and sore throat. Loss of smell may suggest COVID-19. Shortness of breath indicates possible severity.",
+      "care_measures": "Rest, fluids, paracetamol per local guidance. Isolate if infectious disease suspected. Refer urgently for breathing difficulty or severe dehydration.",
+      "urgency": "PRIORITY",
+      "source": "WHO"
+    },
+    {
+      "id": "malaria",
+      "keywords": ["fever", "chills", "sweat", "headache", "body ache", "joint pain", "shivering", "mosquito bite"],
+      "condition": "Possible malaria (WHO)",
+      "description": "Fever with chills, sweating, headache, and body aches in malaria-endemic areas strongly suggests malaria. Untreated malaria can progress rapidly, especially in children and pregnant women.",
+      "care_measures": "Perform rapid diagnostic test if available. Give first dose of artemisinin-based combination therapy per national protocol if malaria confirmed. Keep patient cool, encourage fluids. Refer urgently if vomiting everything, unconscious, convulsing, or unable to drink.",
+      "urgency": "PRIORITY",
+      "source": "WHO Malaria Guidelines"
+    },
+    {
+      "id": "severe_malaria",
+      "keywords": ["fever", "confused", "seizure", "unconscious", "very weak", "jaundice", "dark urine", "not responding"],
+      "condition": "Possible severe malaria (WHO emergency)",
+      "description": "Fever with altered consciousness, seizures, jaundice, or dark urine indicates severe malaria — a life-threatening emergency requiring immediate referral.",
+      "care_measures": "Emergency referral immediately. Give rectal artesunate if trained and available before transport. Keep airway clear, treat convulsions per protocol, maintain fluids if conscious.",
+      "urgency": "EMERGENCY",
+      "source": "WHO Malaria Guidelines"
+    },
+    {
+      "id": "sepsis",
+      "keywords": ["fever", "very cold", "confused", "reduced consciousness", "fast heart", "very weak", "breathing fast", "difficulty breathing"],
+      "condition": "Possible sepsis (life-threatening infection)",
+      "description": "Fever or low temperature with confusion, fast breathing, fast heart rate, or inability to stay awake can indicate sepsis — a medical emergency.",
+      "care_measures": "Emergency referral. Give oxygen if hypoxic and trained. Keep warm, maintain airway. Notify receiving facility before arrival.",
+      "urgency": "EMERGENCY",
+      "source": "WHO ETAT"
+    },
+    {
+      "id": "dengue",
+      "keywords": ["fever", "severe headache", "pain behind eyes", "joint pain", "rash", "bleeding", "body pains"],
+      "condition": "Possible dengue fever (WHO)",
+      "description": "High fever with severe headache, pain behind the eyes, joint and muscle pain, and rash suggests dengue. Warning signs include bleeding, severe abdominal pain, and persistent vomiting.",
+      "care_measures": "Encourage oral fluids. Avoid NSAIDs (risk of bleeding). Use paracetamol for fever. Refer urgently if bleeding, severe abdominal pain, persistent vomiting, or lethargy.",
+      "urgency": "PRIORITY",
+      "source": "WHO Dengue Guidelines"
+    },
+    {
+      "id": "dengue_severe",
+      "keywords": ["fever", "severe abdominal pain", "persistent vomiting", "bleeding", "lethargic", "cold clammy skin"],
+      "condition": "Possible severe dengue (WHO emergency)",
+      "description": "Severe abdominal pain, persistent vomiting, bleeding, or cold clammy skin during dengue illness indicates severe dengue requiring emergency care.",
+      "care_measures": "Emergency referral. Keep patient lying flat, warm. Do not give NSAIDs. Start IV fluids only if trained. Notify receiving facility.",
+      "urgency": "EMERGENCY",
+      "source": "WHO Dengue Guidelines"
+    },
+    {
+      "id": "cardiac",
+      "keywords": ["chest pain", "crushing chest", "left arm pain", "jaw pain", "shortness of breath", "sweating", "nausea"],
+      "condition": "Possible acute coronary syndrome / heart attack",
+      "description": "Severe chest pain radiating to arm or jaw with sweating and nausea can indicate a heart attack.",
+      "care_measures": "Emergency — give aspirin 300mg chewed if not contraindicated and trained. Keep patient calm and seated. Arrange immediate transport to emergency facility.",
+      "urgency": "EMERGENCY",
+      "source": "WHO ETAT"
+    },
+    {
+      "id": "stroke",
+      "keywords": ["face droop", "arm weakness", "slurred speech", "sudden weakness", "sudden confusion", "sudden visual loss"],
+      "condition": "Possible stroke (WHO FAST signs)",
+      "description": "Sudden facial droop, arm weakness, or speech difficulty suggests stroke. Time of onset is critical for treatment.",
+      "care_measures": "Emergency referral to stroke-capable facility. Note exact time symptoms started. Keep airway clear, position on side if unconscious.",
+      "urgency": "EMERGENCY",
+      "source": "WHO"
+    },
+    {
+      "id": "meningitis",
+      "keywords": ["neck stiffness", "severe headache", "fever", "photophobia", "vomiting", "confused", "seizure", "bulging fontanelle"],
+      "condition": "Possible meningitis (WHO)",
+      "description": "Fever with severe headache, neck stiffness, vomiting, or altered consciousness suggests meningitis — a medical emergency.",
+      "care_measures": "Emergency referral. Keep airway clear. Give first dose of antibiotic if trained per protocol before transport. Protect from light if photophobia present.",
+      "urgency": "EMERGENCY",
+      "source": "WHO ETAT"
+    },
+    {
+      "id": "uti",
+      "keywords": ["painful urination", "dysuria", "frequency", "lower abdominal pain", "fever", "back pain", "blood in urine"],
+      "condition": "Possible urinary tract infection",
+      "description": "Painful urination with frequency suggests UTI. Fever and flank/back pain may indicate kidney involvement (pyelonephritis).",
+      "care_measures": "Encourage fluids. Arrange clinical review for antibiotics. Refer urgently if high fever, flank pain, or signs of sepsis.",
+      "urgency": "PRIORITY",
+      "source": "WHO"
+    },
+    {
+      "id": "anaphylaxis",
+      "keywords": ["hives", "rash", "swelling", "facial swelling", "tongue swelling", "difficulty breathing", "wheezing"],
+      "condition": "Possible severe allergic reaction / anaphylaxis",
+      "description": "Rapid onset of hives, swelling of face/tongue, and breathing difficulty indicates anaphylaxis — a life-threatening emergency.",
+      "care_measures": "Give intramuscular adrenaline immediately if trained and available. Lay patient flat with legs raised unless breathing difficulty (then sit upright). Emergency referral.",
+      "urgency": "EMERGENCY",
+      "source": "WHO ETAT"
+    },
+    {
+      "id": "dehydration",
+      "keywords": ["diarrhea", "vomiting", "dehydration", "thirst", "dry mouth", "weakness", "sunken eyes", "reduced urine"],
+      "condition": "Possible dehydration / gastroenteritis (WHO IMCI)",
+      "description": "Diarrhea and vomiting with thirst, dry mouth, sunken eyes, or reduced urine output indicate dehydration. Severe dehydration is a danger sign.",
+      "care_measures": "Give oral rehydration salts in small frequent sips. Continue feeding if tolerated. Refer urgently if unable to drink, vomiting everything, or lethargic.",
+      "urgency": "PRIORITY",
+      "source": "WHO IMCI"
+    },
+    {
+      "id": "dysentery",
+      "keywords": ["diarrhea", "blood in stool", "fever", "abdominal pain", "tenesmus"],
+      "condition": "Possible dysentery (bloody diarrhea)",
+      "description": "Blood in stool with diarrhea and abdominal pain suggests dysentery (shigella or amoebic). Can cause severe dehydration and complications.",
+      "care_measures": "Give ORS. Refer for antibiotic assessment. Monitor for dehydration. Refer urgently if unable to drink, very weak, or blood loss is heavy.",
+      "urgency": "PRIORITY",
+      "source": "WHO IMCI"
+    },
+    {
+      "id": "typhoid",
+      "keywords": ["fever", "abdominal pain", "headache", "constipation", "diarrhea", "weakness", "rose spots"],
+      "condition": "Possible typhoid fever",
+      "description": "Prolonged fever with headache, abdominal pain, and weakness may indicate typhoid fever, common in areas with poor sanitation.",
+      "care_measures": "Encourage fluids. Refer for blood culture and antibiotic treatment. Monitor for complications (intestinal bleeding, perforation). Refer urgently if severe abdominal pain or bleeding.",
+      "urgency": "PRIORITY",
+      "source": "WHO"
+    },
+    {
+      "id": "pregnancy_complication",
+      "keywords": ["pregnancy", "bleeding", "abdominal pain", "fainting", "swollen feet", "severe headache", "visual disturbance"],
+      "condition": "Possible pregnancy complication (WHO)",
+      "description": "Bleeding, severe abdominal pain, fainting, severe headache, or visual changes in pregnancy suggest serious complications (miscarriage, ectopic pregnancy, pre-eclampsia).",
+      "care_measures": "Emergency maternity referral. Lay patient on left side. Keep warm and calm. Do not give food or drink if unconscious or vomiting.",
+      "urgency": "EMERGENCY",
+      "source": "WHO"
+    },
+    {
+      "id": "pre_eclampsia",
+      "keywords": ["pregnancy", "severe headache", "swollen feet", "visual disturbance", "upper abdominal pain", "high blood pressure"],
+      "condition": "Possible pre-eclampsia (WHO emergency)",
+      "description": "Severe headache, visual disturbance, upper abdominal pain, and swelling in pregnancy suggest pre-eclampsia — a life-threatening condition.",
+      "care_measures": "Emergency maternity referral. Lay on left side. Monitor consciousness. Do not delay transport.",
+      "urgency": "EMERGENCY",
+      "source": "WHO"
+    },
+    {
+      "id": "measles",
+      "keywords": ["fever", "rash", "cough", "runny nose", "red eye", "koplik spots"],
+      "condition": "Possible measles (WHO IMCI)",
+      "description": "Fever with rash, cough, and red eyes suggests measles. Complications include pneumonia, diarrhea, and encephalitis.",
+      "care_measures": "Give vitamin A per WHO protocol if available. Treat fever with paracetamol. Refer if breathing difficulty, unable to drink, or convulsions.",
+      "urgency": "PRIORITY",
+      "source": "WHO IMCI"
+    },
+    {
+      "id": "tuberculosis",
+      "keywords": ["persistent cough", "coughing blood", "weight loss", "night sweats", "fever", "chest pain"],
+      "condition": "Possible tuberculosis (WHO)",
+      "description": "Persistent cough for more than 2 weeks with weight loss, night sweats, or coughing blood suggests TB. Requires sputum testing and long-term treatment.",
+      "care_measures": "Refer for sputum smear/molecular testing. Advise cough hygiene and isolation. Do not delay referral if coughing blood or severely wasted.",
+      "urgency": "PRIORITY",
+      "source": "WHO TB Guidelines"
+    },
+    {
+      "id": "hiv_opportunistic",
+      "keywords": ["weight loss", "persistent cough", "diarrhea", "fever", "night sweats", "skin sores", "oral thrush"],
+      "condition": "Possible HIV-related illness (WHO)",
+      "description": "Weight loss with persistent cough, chronic diarrhea, or recurrent infections may indicate HIV-related illness or opportunistic infection.",
+      "care_measures": "Refer for HIV testing and clinical assessment. Treat opportunistic infections per protocol. Ensure patient confidentiality.",
+      "urgency": "PRIORITY",
+      "source": "WHO HIV Guidelines"
+    },
+    {
+      "id": "malnutrition",
+      "keywords": ["weight loss", "failure to thrive", "swollen belly", "hair changes", "very weak", "not gaining weight"],
+      "condition": "Possible severe acute malnutrition (WHO IMCI)",
+      "description": "Failure to gain weight, visible wasting, or edema suggests severe acute malnutrition. High risk of infection and mortality.",
+      "care_measures": "Refer to nutrition program or facility. Screen for danger signs (unable to drink, lethargic, edema). Provide ready-to-use therapeutic food if available.",
+      "urgency": "PRIORITY",
+      "source": "WHO IMCI"
+    },
+    {
+      "id": "ear_infection",
+      "keywords": ["ear pain", "fever", "pulling ear", "discharge from ear", "irritable"],
+      "condition": "Possible ear infection (WHO IMCI)",
+      "description": "Ear pain with fever, especially in children, suggests acute otitis media. Discharge may indicate perforated eardrum.",
+      "care_measures": "Give paracetamol for pain. Refer for antibiotic if trained per IMCI protocol. Refer urgently if mastoid swelling, stiff neck, or very ill appearance.",
+      "urgency": "ROUTINE",
+      "source": "WHO IMCI"
+    },
+    {
+      "id": "eye_infection",
+      "keywords": ["red eye", "eye pain", "discharge from eye", "swollen eye", "vision loss"],
+      "condition": "Possible eye infection (WHO IMCI)",
+      "description": "Red eye with discharge suggests conjunctivitis. Vision loss or severe eye pain requires urgent ophthalmology referral.",
+      "care_measures": "Clean discharge with clean water. Refer for antibiotic eye drops if bacterial conjunctivitis suspected. Refer urgently if vision affected or eye injury.",
+      "urgency": "ROUTINE",
+      "source": "WHO IMCI"
+    },
+    {
+      "id": "skin_infection",
+      "keywords": ["skin sores", "abscess", "cellulitis", "fever", "swelling", "redness", "pus"],
+      "condition": "Possible skin/soft tissue infection",
+      "description": "Redness, swelling, warmth, and pus suggest skin infection. Fever indicates possible spreading infection.",
+      "care_measures": "Clean wound with clean water. Refer for antibiotic assessment. Refer urgently if spreading redness, fever, or red streaks toward heart.",
+      "urgency": "PRIORITY",
+      "source": "WHO"
+    },
+    {
+      "id": "snake_bite",
+      "keywords": ["snake bite", "bite mark", "swelling", "pain at bite site", "bleeding", "paralysis"],
+      "condition": "Possible snake envenomation (WHO)",
+      "description": "Snake bite with local swelling, pain, or systemic symptoms (bleeding, paralysis) requires urgent antivenom assessment.",
+      "care_measures": "Keep patient calm and still. Immobilize bitten limb below heart level. Do NOT cut, suck, or tourniquet. Emergency referral to facility with antivenom.",
+      "urgency": "EMERGENCY",
+      "source": "WHO Snakebite Guidelines"
+    },
+    {
+      "id": "animal_bite",
+      "keywords": ["animal bite", "dog bite", "cat bite", "rabies exposure", "bite wound"],
+      "condition": "Possible animal bite / rabies exposure (WHO)",
+      "description": "Animal bites, especially from dogs, carry rabies risk. Wounds need cleaning and post-exposure prophylaxis assessment.",
+      "care_measures": "Wash wound thoroughly with soap and water for 15 minutes. Refer immediately for rabies vaccination and wound care. Do not delay.",
+      "urgency": "EMERGENCY",
+      "source": "WHO Rabies Guidelines"
+    },
+    {
+      "id": "burn",
+      "keywords": ["burn", "burns", "scalding", "blister", "charred skin"],
+      "condition": "Possible burn injury (WHO)",
+      "description": "Burns cause tissue damage and fluid loss. Large or deep burns, burns on face/hands/genitals, or circumferential burns need urgent care.",
+      "care_measures": "Cool burn with clean cool water for 20 minutes. Cover with clean dry cloth. Do not apply creams or break blisters. Refer urgently for large, deep, or inhalation burns.",
+      "urgency": "PRIORITY",
+      "source": "WHO"
+    },
+    {
+      "id": "schistosomiasis",
+      "keywords": ["blood in urine", "abdominal pain", "fever", "diarrhea", "enlarged liver"],
+      "condition": "Possible schistosomiasis (bilharzia)",
+      "description": "Blood in urine with abdominal pain in endemic areas suggests urinary schistosomiasis. Chronic infection causes organ damage.",
+      "care_measures": "Refer for urine/blood testing and praziquantel treatment. Advise avoiding contact with contaminated freshwater.",
+      "urgency": "ROUTINE",
+      "source": "WHO NTD Guidelines"
+    },
+    {
+      "id": "hepatitis",
+      "keywords": ["jaundice", "yellow eyes", "yellow skin", "abdominal pain", "dark urine", "fatigue", "nausea"],
+      "condition": "Possible hepatitis (viral or other)",
+      "description": "Yellowing of eyes and skin with dark urine and fatigue suggests hepatitis. Can be viral (A, B, C, E) or other causes.",
+      "care_measures": "Refer for liver function tests and hepatitis serology. Advise rest and avoid alcohol. Refer urgently if vomiting blood, confusion, or severe abdominal swelling.",
+      "urgency": "PRIORITY",
+      "source": "WHO"
+    },
+    {
+      "id": "sickle_cell_crisis",
+      "keywords": ["sickle cell", "severe pain", "fever", "swollen hands", "swollen feet", "pale", "jaundice", "chest pain"],
+      "condition": "Possible sickle cell crisis",
+      "description": "Severe pain, fever, or breathing difficulty in a patient with sickle cell disease indicates a vaso-occlusive or acute chest crisis.",
+      "care_measures": "Give paracetamol/ibuprofen for pain per protocol. Keep warm and hydrated. Refer urgently for pain crisis, fever, or chest symptoms.",
+      "urgency": "EMERGENCY",
+      "source": "WHO"
+    },
+    {
+      "id": "diabetes_emergency",
+      "keywords": ["excessive thirst", "frequent urination", "weight loss", "confused", "fruity breath", "very weak", "vomiting"],
+      "condition": "Possible diabetes / diabetic emergency",
+      "description": "Excessive thirst and urination with weight loss suggest diabetes. Confusion, vomiting, and fruity breath may indicate diabetic ketoacidosis.",
+      "care_measures": "Refer for blood glucose testing. If conscious, give sugar-containing fluids if hypoglycemia suspected. Emergency referral if confused, vomiting, or unconscious.",
+      "urgency": "EMERGENCY",
+      "source": "WHO"
+    },
+    {
+      "id": "hypertension_crisis",
+      "keywords": ["severe headache", "visual disturbance", "chest pain", "shortness of breath", "high blood pressure", "nosebleed"],
+      "condition": "Possible hypertensive crisis",
+      "description": "Severe headache with visual changes and very high blood pressure suggests hypertensive emergency, especially in pregnancy.",
+      "care_measures": "Emergency referral. Keep patient calm and seated. Do not give antihypertensives unless trained. Monitor consciousness.",
+      "urgency": "EMERGENCY",
+      "source": "WHO"
+    },
+    {
+      "id": "mental_health",
+      "keywords": ["suicidal", "self harm", "hearing voices", "severe anxiety", "not eating", "withdrawn", "agitated"],
+      "condition": "Possible mental health crisis",
+      "description": "Suicidal thoughts, self-harm, psychosis, or severe agitation require urgent mental health assessment and safety planning.",
+      "care_measures": "Ensure immediate safety — remove means of self-harm. Stay with patient. Refer urgently to mental health services. Do not leave patient alone.",
+      "urgency": "EMERGENCY",
+      "source": "WHO mhGAP"
+    },
+    {
+      "id": "cholera",
+      "keywords": ["diarrhea", "vomiting", "dehydration", "rice water stool", "leg cramps", "very weak"],
+      "condition": "Possible cholera (WHO)",
+      "description": "Profuse watery diarrhea ('rice water' stools) with rapid dehydration suggests cholera — a public health emergency requiring immediate treatment.",
+      "care_measures": "Start ORS immediately in large volumes. Refer urgently for IV fluids if severe dehydration. Implement infection control. Notify health authorities.",
+      "urgency": "EMERGENCY",
+      "source": "WHO Cholera Guidelines"
+    },
+    {
+      "id": "neonatal_sepsis",
+      "keywords": ["newborn", "baby", "not feeding", "lethargic", "fever", "cold", "bulging fontanelle", "convulsion"],
+      "condition": "Possible neonatal sepsis (WHO IMCI)",
+      "description": "Fever, poor feeding, lethargy, or convulsions in a newborn (<28 days) suggests neonatal sepsis — a medical emergency.",
+      "care_measures": "Emergency referral. Keep baby warm (skin-to-skin if possible). Do not give oral feeds if very weak. Notify receiving facility.",
+      "urgency": "EMERGENCY",
+      "source": "WHO IMCI"
+    },
+    {
+      "id": "whooping_cough",
+      "keywords": ["persistent cough", "whooping", "vomiting after cough", "apnea", "cyanosis"],
+      "condition": "Possible pertussis (whooping cough)",
+      "description": "Paroxysmal cough with whooping sound, especially in infants, suggests pertussis. Apnea and cyanosis in infants are danger signs.",
+      "care_measures": "Refer for antibiotic treatment. Keep infants monitored — apnea is life-threatening. Isolate to prevent spread.",
+      "urgency": "PRIORITY",
+      "source": "WHO IMCI"
+    },
+    {
+      "id": "scabies",
+      "keywords": ["itchy rash", "skin sores", "itching at night", "burrows", "rash between fingers"],
+      "condition": "Possible scabies",
+      "description": "Intense itching, especially at night, with rash in web spaces suggests scabies — common in crowded settings.",
+      "care_measures": "Refer for topical scabicide treatment. Treat all household contacts simultaneously. Wash bedding and clothing in hot water.",
+      "urgency": "ROUTINE",
+      "source": "WHO"
+    },
+    {
+      "id": "intestinal_worms",
+      "keywords": ["abdominal pain", "weight loss", "worms in stool", "anal itching", "cough"],
+      "condition": "Possible intestinal parasitic infection",
+      "description": "Abdominal pain with weight loss or visible worms in stool suggests intestinal parasitic infection.",
+      "care_measures": "Refer for stool examination and deworming medication per national protocol. Improve sanitation and handwashing.",
+      "urgency": "ROUTINE",
+      "source": "WHO"
+    },
+    {
+      "id": "anemia",
+      "keywords": ["pale", "fatigue", "shortness of breath", "dizziness", "weakness", "fast heart"],
+      "condition": "Possible severe anemia",
+      "description": "Pale palms/eyes with fatigue, dizziness, and shortness of breath suggest anemia. Severe anemia causes heart failure and is life-threatening.",
+      "care_measures": "Refer for hemoglobin testing. In pregnancy, treat as urgent. Give iron supplementation if trained. Refer urgently if short of breath at rest or heart failure signs.",
+      "urgency": "PRIORITY",
+      "source": "WHO"
+    }
+  ]
+}

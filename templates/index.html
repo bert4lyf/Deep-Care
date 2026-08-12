@@ -1,1 +1,222 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeepCare Offline</title><link rel="stylesheet" href="/static/style.css"></head><body><main><header><p class="eyebrow">OFFLINE CLINICAL DECISION SUPPORT</p><h1>DeepCare</h1><p>Fast, explainable triage and local referrals for community health workers. Works entirely on one laptop.</p></header><p class="notice">{{message}}</p>{{result}}<section class="panel"><h2>New triage</h2><form method="post" action="/triage"><div class="grid"><label>Patient reference<input required name="patient_reference" placeholder="e.g., Clinic-012"></label><label>Age<input name="age" type="number" min="0" max="130"></label><label>Temperature °C<input name="temperature" inputmode="decimal" placeholder="e.g., 37.2"></label><label>Pulse bpm<input name="pulse" inputmode="numeric"></label><label>Systolic BP<input name="systolic" inputmode="numeric"></label><label>Oxygen saturation %<input name="oxygen" inputmode="numeric"></label></div><fieldset><legend>Symptoms and danger signs</legend>{{flags}}<label><input type="checkbox" name="cough"> Cough</label><label><input type="checkbox" name="pregnant"> Patient is pregnant</label></fieldset><label>Notes<textarea name="notes" rows="3" placeholder="Observed symptoms, local protocol actions, referral details"></textarea></label><button type="submit">Assess and save locally</button></form></section><section class="panel"><h2>Recent local encounters</h2><table><thead><tr><th>ID</th><th>Reference</th><th>Level</th><th>Saved</th></tr></thead><tbody>{{rows}}</tbody></table><p class="small">For facility integration, a local JSON endpoint is available at <code>/api/encounters</code>.</p></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>DeepCare Offline</title>
+	<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+	<header>
+		<p class="eyebrow">OFFLINE CLINICAL DECISION SUPPORT</p>
+		<h1>DeepCare</h1>
+		<p>Fast, explainable triage for community health workers. Works entirely offline with a built-in WHO/IMCI knowledge base covering {{kb_conditions}} conditions (v{{kb_version}}).</p>
+	</header>
+
+	<section class="stats-bar">
+		<div class="stat"><span class="stat-num">{{stat_today}}</span><span class="stat-label">Today</span></div>
+		<div class="stat"><span class="stat-num">{{stat_total}}</span><span class="stat-label">Total</span></div>
+		<div class="stat emergency-stat"><span class="stat-num">{{stat_emergency}}</span><span class="stat-label">Emergency</span></div>
+		<div class="stat priority-stat"><span class="stat-num">{{stat_priority}}</span><span class="stat-label">Priority</span></div>
+		<div class="stat"><span class="stat-num">{{stat_routine}}</span><span class="stat-label">Routine</span></div>
+	</section>
+
+	<p class="notice">{{message}}</p>
+	{{result}}
+
+	<section class="panel">
+		<h2>New triage</h2>
+		<form id="triage-form" method="post" action="/triage">
+			<div class="grid">
+				<label>Patient name<input required name="patient_name" placeholder="e.g., Mary Kamau"></label>
+				<label>Facility / clinic<input name="facility_name" placeholder="e.g., Kitale Health Centre"></label>
+				<label>Triage officer<input name="recorded_by" placeholder="e.g., Nurse Achieng"></label>
+				<label>Age<input name="age" type="number" min="0" max="130"></label>
+				<label>Temperature °C<input name="temperature" inputmode="decimal" placeholder="e.g., 37.2"></label>
+				<label>Pulse bpm<input name="pulse" inputmode="numeric"></label>
+				<label>Systolic BP<input name="systolic" inputmode="numeric"></label>
+				<label>Oxygen saturation %<input name="oxygen" inputmode="numeric"></label>
+			</div>
+
+			<label>Symptoms and danger signs
+				<textarea name="symptoms_text" rows="5" placeholder="Describe what is wrong with the patient in your own words. Examples: high fever and chills since yesterday, cough with difficulty breathing, severe headache with neck stiffness, bleeding during pregnancy, chest pain with sweating"></textarea>
+			</label>
+			<p class="small hint">Type freely — the system matches your description against {{kb_conditions}} WHO/IMCI conditions and danger signs offline.</p>
+
+			<label>Notes<textarea name="notes" rows="3" placeholder="Observations, local protocol actions, referral details"></textarea></label>
+			<button type="submit">Assess and save locally</button>
+			<p class="small">Draft saved automatically while you type.</p>
+		</form>
+	</section>
+
+	<section class="panel">
+		<h2>Quick danger sign reference</h2>
+		<div class="danger-ref">
+			<span class="danger-tag">Unable to drink/feed</span>
+			<span class="danger-tag">Convulsions/seizures</span>
+			<span class="danger-tag">Difficulty breathing</span>
+			<span class="danger-tag">Severe bleeding</span>
+			<span class="danger-tag">Unconscious/confused</span>
+			<span class="danger-tag">Neck stiffness</span>
+			<span class="danger-tag">Repeated vomiting</span>
+			<span class="danger-tag">Chest indrawing</span>
+		</div>
+		<p class="small">If any danger sign is present, type it in the symptoms field above. The system will escalate to emergency automatically.</p>
+	</section>
+
+	<section class="panel grid export-panel">
+		<div>
+			<h2>Facility export</h2>
+			<p class="small">Download the current record set for district reporting, quality review, or integration with offline health systems.</p>
+			<p>JSON includes export metadata and encounter objects. CSV is optimized for spreadsheets and facility registers.</p>
+			<p><a class="button" href="/export?format=json">Download JSON</a> <a class="button" href="/export?format=csv">Download CSV</a></p>
+			<p class="small">Tip: keep a dated export for every shift, then reconcile locally with facility data.</p>
+		</div>
+		<div>
+			<h2>Backup</h2>
+			<p class="small">Save a facility backup with optional encryption for offline transfer.</p>
+			<form id="backup-form" method="get" action="/backup">
+				<label>Backup password<input name="password" type="password" placeholder="Optional"></label>
+				<button type="submit">Download backup</button>
+			</form>
+			<p class="small">The backup file contains encrypted patient encounter data if a password is provided; otherwise it downloads as JSON.</p>
+		</div>
+	</section>
+
+	<section class="panel">
+		<h2>Recent local encounters</h2>
+		<div class="search-bar">
+			<input id="encounter-search" type="search" placeholder="Search by patient name or symptoms…">
+			<label>
+				Filter by level
+				<select id="encounter-filter">
+					<option value="all">All levels</option>
+					<option value="emergency">Emergency</option>
+					<option value="priority">Priority</option>
+					<option value="routine">Routine</option>
+				</select>
+			</label>
+		</div>
+		<table id="encounters-table">
+			<thead>
+				<tr><th>ID</th><th>Patient name</th><th>Level</th><th>Saved</th><th>Details</th></tr>
+			</thead>
+			<tbody>{{rows}}</tbody>
+		</table>
+		<p class="small">Click a row or "View details" to expand patient information.</p>
+	</section>
+</main>
+
+<script>
+const STORAGE_KEY = 'deepcare_triage_draft';
+const form = document.getElementById('triage-form');
+if (form) {
+  const fields = ['patient_name','facility_name','recorded_by','age','temperature','pulse','systolic','oxygen','symptoms_text','notes'];
+  const restore = () => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+      const data = JSON.parse(saved);
+      fields.forEach(name => {
+        const el = form.elements[name];
+        if (el) el.value = data[name] || '';
+      });
+    } catch (e) { /* ignore */ }
+  };
+  const save = () => {
+    const data = {};
+    fields.forEach(name => {
+      const el = form.elements[name];
+      data[name] = el ? el.value : '';
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  };
+  fields.forEach(name => {
+    const el = form.elements[name];
+    if (el) el.addEventListener('input', save);
+  });
+  form.addEventListener('submit', () => localStorage.removeItem(STORAGE_KEY));
+  restore();
+}
+
+document.querySelectorAll('.encounter-row').forEach(row => {
+  row.classList.add('clickable-row');
+  row.addEventListener('click', event => {
+    if (event.target.closest('a') || event.target.closest('summary')) return;
+    const details = row.querySelector('details');
+    if (details) {
+      event.preventDefault();
+      details.open = !details.open;
+    }
+  });
+});
+
+document.querySelectorAll('.encounter-details').forEach(details => {
+  details.addEventListener('toggle', () => {
+    if (details.open) {
+      document.querySelectorAll('.encounter-details').forEach(other => {
+        if (other !== details) other.open = false;
+      });
+    }
+  });
+});
+
+const searchInput = document.getElementById('encounter-search');
+const filterSelect = document.getElementById('encounter-filter');
+const tbody = document.querySelector('#encounters-table tbody');
+
+const renderRows = rows => {
+  const filter = filterSelect ? filterSelect.value : 'all';
+  const filtered = rows.filter(r => filter === 'all' || r.triage_level.toLowerCase() === filter);
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="small">No matches found.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filtered.map(r => {
+    const name = r.patient_name || 'Anonymous';
+    const level = r.triage_level;
+    return `<tr class="encounter-row" data-encounter-id="${r.id}">
+      <td>${r.id}</td><td>${name}</td>
+      <td><span class="badge ${level.toLowerCase()}">${level}</span></td>
+      <td>${r.created_at}</td>
+      <td><a class="button secondary" href="/encounter?id=${r.id}">View</a></td></tr>`;
+  }).join('');
+  document.querySelectorAll('.encounter-row').forEach(row => {
+    row.classList.add('clickable-row');
+    row.addEventListener('click', event => {
+      if (event.target.closest('a') || event.target.closest('summary')) return;
+      const details = row.querySelector('details');
+      if (details) {
+        event.preventDefault();
+        details.open = !details.open;
+      }
+    });
+  });
+};
+
+const fetchRows = async q => {
+  try {
+    const url = q ? '/api/search?q=' + encodeURIComponent(q) : '/api/encounters';
+    const res = await fetch(url);
+    const rows = await res.json();
+    renderRows(rows);
+  } catch (e) {
+    tbody.innerHTML = '<tr><td colspan="5" class="small">Unable to load encounters.</td></tr>';
+  }
+};
+
+if (searchInput) {
+  let debounce;
+  searchInput.addEventListener('input', () => {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => fetchRows(searchInput.value.trim()), 300);
+  });
+}
+
+if (filterSelect) {
+  filterSelect.addEventListener('change', () => fetchRows(searchInput ? searchInput.value.trim() : ''));
+}
+</script>
+</body>
+</html>

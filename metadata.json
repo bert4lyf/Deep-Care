@@ -1,0 +1,29 @@
+{
+  "team_id": "YOUR_TEAM_ID",
+  "domain": "healthcare_medical",
+  "language_scope": ["en", "sw"],
+  "african_alpha_claim": true,
+  "budget_laptop_claim": true,
+  "submitter": {
+    "name": "YOUR_NAME",
+    "email": "YOUR_EMAIL@example.com",
+    "github_handle": "YOUR_GITHUB_HANDLE"
+  },
+  "cross_disciplinary_pairing": {
+    "discipline": "Clinical Medicine / Public Health",
+    "load_bearing": true
+  },
+  "test_prompts": [
+    "Patient: 2-year-old child with high fever for 3 days, lethargic, unable to drink, fast breathing. Assign triage category and identify danger signs.",
+    "Patient: 28-year-old pregnant female, 34 weeks, reporting severe headache, blurred vision, and epigastric pain. Evaluate danger signs and triage status."
+  ],
+  "model": {
+    "runtime": "llama.cpp",
+    "quantization": "GGUF Q4_K_M",
+    "parameters_estimate": "1.0B",
+    "packaging": "binary_bundle"
+  },
+  "_runtime": {
+    "model_path": "model/deepcare-llm.gguf"
+  }
+}

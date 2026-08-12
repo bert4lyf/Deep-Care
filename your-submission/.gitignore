@@ -1,0 +1,9 @@
+# Ignore model weights
+*.gguf
+model/
+
+# Ignore local DB and Python artifacts
+deepcare.db
+__pycache__/
+*.pyc
+.venv/
