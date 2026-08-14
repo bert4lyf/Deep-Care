@@ -1,6 +1,7 @@
 # Ignore model weights
 *.gguf
 model/
+*.zip
 
 # Ignore local DB and Python artifacts
 deepcare.db

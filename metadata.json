@@ -1,13 +1,13 @@
 {
-  "team_id": "YOUR_TEAM_ID",
+  "team_id": "deepcare-offline-2026",
   "domain": "healthcare_medical",
   "language_scope": ["en", "sw"],
   "african_alpha_claim": true,
   "budget_laptop_claim": true,
   "submitter": {
-    "name": "YOUR_NAME",
-    "email": "YOUR_EMAIL@example.com",
-    "github_handle": "YOUR_GITHUB_HANDLE"
+    "name": "bert4lyf",
+    "email": "cardonebert94@gmail.com",
+    "github_handle": "bert4lyf"
   },
   "cross_disciplinary_pairing": {
     "discipline": "Clinical Medicine / Public Health",

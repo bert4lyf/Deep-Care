@@ -1,26 +1,23 @@
 # DeepCare Offline
 
-A dependency-free Python web application for offline clinical triage, built around the Africa Deep Tech Challenge constraints: ordinary laptop hardware, no cloud dependency, limited connectivity, and practical health-care impact.
+DeepCare Offline is a small Python web app for clinical triage in low-connectivity settings. It is designed for community health workers and nurses who need an explainable, offline decision aid on a normal laptop without depending on internet access.
 
-## Run
+## How it works
+
+- Collects symptoms, observation data, and basic vital signs.
+- Checks for common danger signs using a conservative rule-based triage logic.
+- Assigns triage categories such as `EMERGENCY`, `PRIORITY`, or `ROUTINE`.
+- Stores patient encounters locally in SQLite for privacy and offline use.
+- Includes an optional local GGUF model path when a compatible language model is available.
+
+## Run locally
 
 ```powershell
 python app.py
 ```
 
-Open `http://127.0.0.1:8080`. The first run creates `deepcare.db`; all encounter data remains on that device.
-
-## What it does
-
-- Captures lightweight patient observations and reported danger signs.
-- Uses conservative, explainable rules to assign `EMERGENCY`, `PRIORITY`, or `ROUTINE`.
-- Saves records locally in SQLite and exposes a JSON endpoint for later integration.
-- Runs with Python's standard library only, making installation and offline deployment straightforward.
-
-## Scaling path
-
-Keep the triage rules versioned and reviewed by licensed local clinicians. Move SQLite to PostgreSQL for multi-facility deployments, add authenticated sync when connectivity is available, and implement encryption, access controls, audit logs, consent, and data-retention policies before handling real patient data at scale.
+Then open http://127.0.0.1:8080 in a browser.
 
 ## Safety
 
-This is a prototype for clinician-supervised referral support, not a diagnostic device or substitute for emergency services or local clinical protocol.
+This project is a decision-support prototype for clinician-supervised use. It is not a substitute for emergency care or local clinical protocols.
