@@ -250,6 +250,8 @@ class DeepCareHandler(BaseHTTPRequestHandler):
                 "pulse": _sanitize_number(form.get("pulse", "")),
                 "systolic": _sanitize_number(form.get("systolic", "")),
                 "oxygen": _sanitize_number(form.get("oxygen", "")),
+                "height_cm": _sanitize_number(form.get("height_cm", "")),
+                "weight_kg": _sanitize_number(form.get("weight_kg", "")),
             }
 
             fallback_result = assess(form, symptoms, pregnant_flag, symptom_text)
@@ -284,6 +286,8 @@ class DeepCareHandler(BaseHTTPRequestHandler):
                 "pulse": vitals["pulse"],
                 "systolic": vitals["systolic"],
                 "oxygen": vitals["oxygen"],
+                "height_cm": vitals["height_cm"],
+                "weight_kg": vitals["weight_kg"],
                 "symptoms": ", ".join(symptoms) if symptoms else (symptom_text or "none"),
                 "symptoms_text": symptom_text,
                 "likely_condition": fallback_result.condition or "",
@@ -395,6 +399,8 @@ class DeepCareHandler(BaseHTTPRequestHandler):
                 f'<p><strong>Patient:</strong> {name}</p>'
                 f'<p><strong>Age:</strong> {html.escape(str(row["age"]) if row["age"] is not None else "n/a")} '
                 f'&nbsp;|&nbsp; <strong>Pregnant:</strong> {pregnant}</p>'
+                f'<p><strong>Height:</strong> {html.escape(row["height_cm"] or "n/a")} cm '
+                f'&nbsp;|&nbsp; <strong>Weight:</strong> {html.escape(row["weight_kg"] or "n/a")} kg</p>'
                 f'<p><strong>Vitals:</strong> {vitals}</p>'
                 f'<p><strong>Symptoms reported:</strong> {html.escape(row["symptoms_text"] or row["symptoms"])}</p>'
                 f'<p><strong>Detected signs:</strong> {html.escape(row["symptoms"])}</p>'
@@ -423,6 +429,10 @@ class DeepCareHandler(BaseHTTPRequestHandler):
             parts.append(f"BP {row['systolic']} mmHg")
         if row["oxygen"]:
             parts.append(f"SpO₂ {row['oxygen']}%")
+        if row["height_cm"]:
+            parts.append(f"Height {row['height_cm']} cm")
+        if row["weight_kg"]:
+            parts.append(f"Weight {row['weight_kg']} kg")
         return html.escape(", ".join(parts) if parts else "not recorded")
 
     def _render_encounter_page(self):
@@ -455,6 +465,8 @@ class DeepCareHandler(BaseHTTPRequestHandler):
             f'<div class="detail-grid">'
             f'<p><strong>Age:</strong> {html.escape(str(row["age"]) if row["age"] is not None else "n/a")}</p>'
             f'<p><strong>Pregnant:</strong> {pregnant}</p>'
+            f'<p><strong>Height:</strong> {html.escape(row["height_cm"] or "n/a")} cm</p>'
+            f'<p><strong>Weight:</strong> {html.escape(row["weight_kg"] or "n/a")} kg</p>'
             f'<p><strong>Vitals:</strong> {vitals}</p>'
             f'<p><strong>Symptoms reported:</strong> {html.escape(row["symptoms_text"] or "—")}</p>'
             f'<p><strong>Detected signs:</strong> {html.escape(row["symptoms"])}</p>'

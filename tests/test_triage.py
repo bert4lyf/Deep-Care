@@ -83,6 +83,8 @@ class DBTests(unittest.TestCase):
                 "recorded_by": "Nurse Achieng",
                 "age": 19,
                 "pregnant": 0,
+                "height_cm": "165.5",
+                "weight_kg": "62.5",
                 "temperature": "36.8",
                 "pulse": "88",
                 "systolic": "110",
@@ -102,6 +104,8 @@ class DBTests(unittest.TestCase):
             self.assertEqual(row["facility_name"], "Kitale Health Centre")
             self.assertEqual(row["recorded_by"], "Nurse Achieng")
             self.assertEqual(row["patient_reference"], "Test Patient")
+            self.assertEqual(row["height_cm"], "165.5")
+            self.assertEqual(row["weight_kg"], "62.5")
 
 
 class KnowledgeTests(unittest.TestCase):
